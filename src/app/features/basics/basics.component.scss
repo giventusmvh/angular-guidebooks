@@ -1,0 +1,451 @@
+/**
+ * Angular Basics Component Styles
+ * 
+ * Clean, educational design with focus on readability
+ */
+
+// ========================================
+// Variables
+// ========================================
+$primary-color: #667eea;
+$accent-color: #764ba2;
+$success-color: #4caf50;
+$background: #f5f7fa;
+$card-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+$card-shadow-hover: 0 4px 12px rgba(0, 0, 0, 0.15);
+
+// ========================================
+// Page Layout
+// ========================================
+.learning-page {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #f5f7fa 0%, #e8eef5 100%);
+}
+
+.page-header {
+    background: white;
+    padding: 2rem;
+    box-shadow: $card-shadow;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+
+    .back-button {
+        mat-icon {
+            color: $primary-color;
+        }
+    }
+
+    .header-content {
+        flex: 1;
+
+        h1 {
+            margin: 0;
+            font-size: 2.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, $primary-color 0%, $accent-color 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .subtitle {
+            margin: 0.5rem 0 0;
+            color: #666;
+            font-size: 1.1rem;
+        }
+    }
+}
+
+.content-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem;
+}
+
+// ========================================
+// Sections
+// ========================================
+section {
+    margin-bottom: 3rem;
+}
+
+.section-title {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 2rem;
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 1.5rem;
+
+    mat-icon {
+        color: $primary-color;
+        font-size: 2rem;
+        width: 2rem;
+        height: 2rem;
+    }
+}
+
+// ========================================
+// Introduction
+// ========================================
+.intro-section {
+    mat-card {
+        mat-icon[mat-card-avatar] {
+            background: linear-gradient(135deg, $primary-color 0%, $accent-color 100%);
+            color: white;
+            font-size: 32px;
+            width: 48px;
+            height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        mat-card-content {
+            p {
+                font-size: 1.1rem;
+                line-height: 1.8;
+                color: #555;
+            }
+        }
+    }
+}
+
+// ========================================
+// Key Concepts Grid
+// ========================================
+.concepts-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+}
+
+.concept-card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+
+    &:hover {
+        transform: translateY(-4px);
+        box-shadow: $card-shadow-hover;
+    }
+
+    mat-card-header {
+        .concept-icon {
+            color: $primary-color;
+            font-size: 36px;
+            width: 36px;
+            height: 36px;
+            margin-bottom: 0.5rem;
+        }
+
+        mat-card-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+        }
+    }
+
+    .concept-description {
+        color: #666;
+        line-height: 1.6;
+        margin-bottom: 1rem;
+    }
+
+    .concept-points {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+
+        li {
+            padding: 0.5rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+            color: #555;
+
+            &::before {
+                content: '✓';
+                position: absolute;
+                left: 0;
+                color: $success-color;
+                font-weight: bold;
+            }
+        }
+    }
+}
+
+// ========================================
+// Interactive Examples
+// ========================================
+.example-card {
+    margin-bottom: 2rem;
+
+    .example-demo {
+        background: #f9f9f9;
+        padding: 2rem;
+        border-radius: 8px;
+        margin-bottom: 1.5rem;
+    }
+
+    .counter-display {
+        text-align: center;
+        margin-bottom: 1.5rem;
+
+        h3 {
+            font-size: 3rem;
+            font-weight: 700;
+            color: $primary-color;
+            margin: 0;
+        }
+    }
+
+    .button-group {
+        display: flex;
+        gap: 1rem;
+        justify-content: center;
+        flex-wrap: wrap;
+
+        button {
+            mat-icon {
+                margin-right: 0.5rem;
+            }
+        }
+    }
+
+    .message-box {
+        background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%);
+        padding: 1.5rem;
+        border-radius: 8px;
+        margin-top: 1rem;
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+
+        mat-icon {
+            color: $success-color;
+            font-size: 32px;
+            width: 32px;
+            height: 32px;
+        }
+
+        p {
+            margin: 0;
+            font-size: 1.2rem;
+            color: #2e7d32;
+            font-weight: 500;
+        }
+    }
+
+    .explanation {
+        background: #fff3e0;
+        padding: 1rem;
+        border-radius: 8px;
+        border-left: 4px solid #ff9800;
+        margin-top: 1rem;
+
+        p {
+            margin: 0;
+            color: #555;
+            line-height: 1.6;
+
+            strong {
+                color: #e65100;
+            }
+
+            code {
+                background: #ffe0b2;
+                padding: 0.2rem 0.4rem;
+                border-radius: 4px;
+                font-family: 'Courier New', monospace;
+                color: #e65100;
+            }
+        }
+    }
+}
+
+// ========================================
+// Code Display
+// ========================================
+.code-display,
+.code-explanation {
+    margin-top: 1.5rem;
+
+    h4 {
+        color: #333;
+        margin-bottom: 0.5rem;
+    }
+
+    pre {
+        background: #2d2d2d;
+        color: #f8f8f2;
+        padding: 1.5rem;
+        border-radius: 8px;
+        overflow-x: auto;
+        font-family: 'Courier New', monospace;
+        font-size: 0.9rem;
+        line-height: 1.5;
+        margin: 0;
+
+        code {
+            font-family: inherit;
+        }
+    }
+
+    ul {
+        list-style: none;
+        padding: 0;
+
+        li {
+            padding: 0.5rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+
+            &::before {
+                content: '→';
+                position: absolute;
+                left: 0;
+                color: $primary-color;
+                font-weight: bold;
+            }
+
+            code {
+                background: #f0f0f0;
+                padding: 0.2rem 0.4rem;
+                border-radius: 4px;
+                font-family: 'Courier New', monospace;
+                color: #d32f2f;
+            }
+        }
+    }
+}
+
+// ========================================
+// Exercises
+// ========================================
+.exercise-card {
+    margin-bottom: 1.5rem;
+    border-left: 4px solid $primary-color;
+
+    .difficulty-badge {
+        display: inline-block;
+        padding: 0.25rem 0.75rem;
+        border-radius: 12px;
+        font-size: 0.85rem;
+        font-weight: 600;
+
+        &.beginner {
+            background: #e8f5e9;
+            color: #2e7d32;
+        }
+    }
+
+    .exercise-description {
+        font-size: 1.1rem;
+        color: #555;
+        margin-bottom: 1rem;
+    }
+
+    .hints-panel,
+    .solution-panel {
+        margin-top: 1rem;
+
+        mat-icon {
+            margin-right: 0.5rem;
+        }
+
+        ul {
+            margin: 1rem 0;
+            padding-left: 1.5rem;
+
+            li {
+                margin: 0.5rem 0;
+                color: #666;
+            }
+        }
+
+        pre {
+            margin-top: 1rem;
+        }
+    }
+}
+
+// ========================================
+// Next Steps CTA
+// ========================================
+.next-steps {
+    .cta-card {
+        background: linear-gradient(135deg, $primary-color 0%, $accent-color 100%);
+        color: white;
+        text-align: center;
+
+        h3 {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+
+            mat-icon {
+                font-size: 2rem;
+                width: 2rem;
+                height: 2rem;
+            }
+        }
+
+        p {
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+            opacity: 0.9;
+        }
+
+        button {
+            background: white;
+            color: $primary-color;
+            font-weight: 600;
+
+            mat-icon {
+                margin-left: 0.5rem;
+            }
+        }
+    }
+}
+
+// ========================================
+// Responsive Design
+// ========================================
+@media (max-width: 768px) {
+    .page-header {
+        padding: 1rem;
+
+        .header-content h1 {
+            font-size: 1.8rem;
+        }
+
+        .subtitle {
+            font-size: 1rem;
+        }
+    }
+
+    .content-container {
+        padding: 1rem;
+    }
+
+    .section-title {
+        font-size: 1.5rem;
+    }
+
+    .concepts-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .button-group {
+        flex-direction: column;
+
+        button {
+            width: 100%;
+        }
+    }
+}

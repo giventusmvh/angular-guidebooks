@@ -1,0 +1,163 @@
+<!-- Directives Page -->
+<div class="learning-page">
+    <header class="page-header">
+        <button mat-icon-button [routerLink]="['/']">
+            <mat-icon>arrow_back</mat-icon>
+        </button>
+        <div class="header-content">
+            <h1>Angular Directives</h1>
+            <p class="subtitle">Control your templates with powerful directives</p>
+        </div>
+    </header>
+
+    <div class="content-container">
+        <section class="intro-section">
+            <mat-card>
+                <mat-card-content>
+                    <h2>📋 What are Directives?</h2>
+                    <p>
+                        Directives are instructions in the DOM. Angular has three types:
+                        Components (directives with templates), Structural directives (change DOM structure),
+                        and Attribute directives (change appearance/behavior).
+                    </p>
+                </mat-card-content>
+            </mat-card>
+        </section>
+
+        <!-- @if Directive -->
+        <section class="examples-section">
+            <h2 class="section-title">1. &#64;if Directive</h2>
+            <mat-card class="example-card">
+                <mat-card-content>
+                    <div class="demo-area">
+                        @if (isLoggedIn()) {
+                        <div class="success-box">
+                            <mat-icon>check_circle</mat-icon>
+                            <p>Welcome back! You are logged in.</p>
+                        </div>
+                        } @else {
+                        <div class="warning-box">
+                            <mat-icon>info</mat-icon>
+                            <p>Please log in to continue.</p>
+                        </div>
+                        }
+                        <button mat-raised-button color="primary" (click)="toggleLogin()">
+                            {{ isLoggedIn() ? 'Logout' : 'Login' }}
+                        </button>
+                    </div>
+                    <pre class="code-block"><code>{{ codeExamples.ifDirective }}</code></pre>
+                </mat-card-content>
+            </mat-card>
+        </section>
+
+        <!-- @for Directive -->
+        <section class="examples-section">
+            <h2 class="section-title">2. &#64;for Directive</h2>
+            <mat-card class="example-card">
+                <mat-card-content>
+                    <div class="demo-area">
+                        <ul class="items-list">
+                            @for (item of items(); track item; let i = $index) {
+                            <li>{{ i + 1 }}. {{ item }}</li>
+                            }
+                        </ul>
+                        <div class="button-group">
+                            <button mat-raised-button color="primary" (click)="addItem()">
+                                <mat-icon>add</mat-icon> Add Item
+                            </button>
+                            <button mat-raised-button color="warn" (click)="removeLastItem()">
+                                <mat-icon>remove</mat-icon> Remove Last
+                            </button>
+                        </div>
+                    </div>
+                    <pre class="code-block"><code>{{ codeExamples.forDirective }}</code></pre>
+                </mat-card-content>
+            </mat-card>
+        </section>
+
+        <!-- @switch Directive -->
+        <section class="examples-section">
+            <h2 class="section-title">3. &#64;switch Directive</h2>
+            <mat-card class="example-card">
+                <mat-card-content>
+                    <div class="demo-area">
+                        <div class="role-display">
+                            @switch (userRole()) {
+                            @case ('admin') {
+                            <div class="role-badge admin">
+                                <mat-icon>admin_panel_settings</mat-icon>
+                                <span>Admin Dashboard</span>
+                            </div>
+                            }
+                            @case ('user') {
+                            <div class="role-badge user">
+                                <mat-icon>person</mat-icon>
+                                <span>User Dashboard</span>
+                            </div>
+                            }
+                            @default {
+                            <div class="role-badge guest">
+                                <mat-icon>visibility</mat-icon>
+                                <span>Guest View</span>
+                            </div>
+                            }
+                            }
+                        </div>
+                        <div class="button-group">
+                            <button mat-stroked-button (click)="changeRole('admin')">Admin</button>
+                            <button mat-stroked-button (click)="changeRole('user')">User</button>
+                            <button mat-stroked-button (click)="changeRole('guest')">Guest</button>
+                        </div>
+                    </div>
+                    <pre class="code-block"><code>{{ codeExamples.switchDirective }}</code></pre>
+                </mat-card-content>
+            </mat-card>
+        </section>
+
+        <!-- Class Binding -->
+        <section class="examples-section">
+            <h2 class="section-title">4. Class & Style Binding</h2>
+            <mat-card class="example-card">
+                <mat-card-content>
+                    <div class="demo-area">
+                        <div class="demo-box" [class.active]="isActive()" [class.highlighted]="isHighlighted()">
+                            Dynamic Classes Demo
+                        </div>
+                        <div class="button-group">
+                            <button mat-raised-button (click)="toggleActive()">
+                                Toggle Active
+                            </button>
+                            <button mat-raised-button (click)="toggleHighlight()">
+                                Toggle Highlight
+                            </button>
+                        </div>
+                    </div>
+                    <pre class="code-block"><code>{{ codeExamples.classBinding }}</code></pre>
+                </mat-card-content>
+            </mat-card>
+        </section>
+
+        <!-- Custom Directive -->
+        <section class="examples-section">
+            <h2 class="section-title">5. Custom Directives</h2>
+            <mat-card class="example-card">
+                <mat-card-content>
+                    <pre class="code-block"><code>{{ codeExamples.customDirective }}</code></pre>
+                </mat-card-content>
+            </mat-card>
+        </section>
+
+        <!-- Next Steps -->
+        <section class="next-steps">
+            <mat-card class="cta-card">
+                <mat-card-content>
+                    <h3><mat-icon>rocket_launch</mat-icon> Continue Learning</h3>
+                    <p>Explore more Angular features!</p>
+                    <button mat-raised-button color="primary" [routerLink]="['/signals']">
+                        Next: Signals <mat-icon>arrow_forward</mat-icon>
+                    </button>
+                </mat-card-content>
+            </mat-card>
+        </section>
+    </div>
+</div>

@@ -1,0 +1,131 @@
+<!-- 
+  Home Component Template
+  
+  LEARNING POINTS:
+  
+  1. Template Syntax
+     - {{ }} for interpolation (displaying data)
+     - ( ) for event binding
+     - [ ] for property binding
+     - [class] for dynamic classes
+     - [style] for dynamic styles
+  
+  2. Native Control Flow (@for, @if)
+     - Replaces *ngFor and *ngIf
+     - Better performance
+     - Type-safe
+  
+  3. Material Components
+     - mat-card for content containers
+     - mat-button for buttons
+     - mat-icon for icons
+-->
+
+<div class="home-container">
+  <!-- Hero Section -->
+  <section class="hero-section gravity-element">
+    <div class="hero-content">
+      <h1 class="hero-title">
+        <span class="gradient-text">Angular Gravity Hub</span>
+      </h1>
+      <p class="hero-subtitle">
+        Master Angular from basics to advanced concepts
+      </p>
+      <p class="hero-description">
+        An interactive learning platform with real-world examples, 
+        exercises, and a unique physics-based UI experience.
+      </p>
+      
+      <!-- Gravity Toggle Button -->
+      <div class="hero-actions">
+        <button 
+          mat-raised-button 
+          color="primary" 
+          class="gravity-button"
+          (click)="toggleGravity()">
+          <mat-icon>{{ gravityActive() ? 'restore' : 'psychology' }}</mat-icon>
+          {{ gravityActive() ? 'Reset Gravity' : 'Activate Gravity' }}
+        </button>
+        
+        <button 
+          mat-stroked-button 
+          color="accent"
+          class="gravity-element"
+          [routerLink]="['/basics']">
+          <mat-icon>play_arrow</mat-icon>
+          Start Learning
+        </button>
+      </div>
+    </div>
+  </section>
+  
+  <!-- Topics Grid -->
+  <section class="topics-section">
+    <h2 class="section-title gravity-element">Learning Topics</h2>
+    
+    <div class="topics-grid">
+      <!-- 
+        LEARNING: @for Directive
+        - Replaces *ngFor
+        - 'track' is required for performance
+        - Can use index, first, last, even, odd
+      -->
+      @for (topic of topics; track topic.route) {
+        <mat-card 
+          class="topic-card gravity-element"
+          [routerLink]="[topic.route]">
+          <mat-card-header>
+            <div 
+              class="topic-icon"
+              [style.background-color]="topic.color">
+              <mat-icon>{{ topic.icon }}</mat-icon>
+            </div>
+            <mat-card-title>{{ topic.title }}</mat-card-title>
+          </mat-card-header>
+          
+          <mat-card-content>
+            <p>{{ topic.description }}</p>
+          </mat-card-content>
+          
+          <mat-card-actions>
+            <button mat-button color="primary">
+              Learn More
+              <mat-icon>arrow_forward</mat-icon>
+            </button>
+          </mat-card-actions>
+        </mat-card>
+      }
+    </div>
+  </section>
+  
+  <!-- Features Section -->
+  <section class="features-section">
+    <h2 class="section-title gravity-element">Why Angular Gravity Hub?</h2>
+    
+    <div class="features-grid">
+      <div class="feature-card gravity-element">
+        <mat-icon class="feature-icon">lightbulb</mat-icon>
+        <h3>Interactive Learning</h3>
+        <p>Hands-on examples and live code playgrounds for every concept</p>
+      </div>
+      
+      <div class="feature-card gravity-element">
+        <mat-icon class="feature-icon">code</mat-icon>
+        <h3>Real Code Examples</h3>
+        <p>Production-ready code following Angular best practices</p>
+      </div>
+      
+      <div class="feature-card gravity-element">
+        <mat-icon class="feature-icon">school</mat-icon>
+        <h3>Comprehensive Coverage</h3>
+        <p>From basics to advanced topics, everything you need to master Angular</p>
+      </div>
+      
+      <div class="feature-card gravity-element">
+        <mat-icon class="feature-icon">psychology</mat-icon>
+        <h3>Unique Experience</h3>
+        <p>Google Gravity physics effect makes learning fun and memorable</p>
+      </div>
+    </div>
+  </section>
+</div>

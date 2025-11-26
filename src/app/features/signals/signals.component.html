@@ -1,0 +1,301 @@
+<!-- Signals Learning Page -->
+<div class="learning-page">
+    <!-- Header -->
+    <header class="page-header">
+        <button mat-icon-button [routerLink]="['/']" class="back-button">
+            <mat-icon>arrow_back</mat-icon>
+        </button>
+        <div class="header-content">
+            <h1>
+                <mat-icon>bolt</mat-icon>
+                Angular Signals
+            </h1>
+            <p class="subtitle">Modern reactive state management made simple</p>
+        </div>
+    </header>
+
+    <div class="content-container">
+
+        <!-- Introduction -->
+        <section class="intro-section">
+            <mat-card class="highlight-card">
+                <mat-card-content>
+                    <h2>🚀 What are Signals?</h2>
+                    <p>
+                        Signals are Angular's new reactive primitive (introduced in Angular 16) that provide
+                        fine-grained reactivity and better performance than traditional change detection.
+                        They're simpler than RxJS for managing component state!
+                    </p>
+                </mat-card-content>
+            </mat-card>
+        </section>
+
+        <!-- Key Concepts -->
+        <section class="concepts-section">
+            <h2 class="section-title">Core Concepts</h2>
+            <div class="concepts-grid">
+                @for (concept of keyConcepts; track concept.title) {
+                <mat-card class="concept-card">
+                    <mat-card-header>
+                        <mat-icon class="concept-icon">{{ concept.icon }}</mat-icon>
+                        <mat-card-title>{{ concept.title }}</mat-card-title>
+                    </mat-card-header>
+                    <mat-card-content>
+                        <p>{{ concept.description }}</p>
+                        <ul>
+                            @for (item of concept.benefits || concept.methods || concept.features || concept.useCases;
+                            track item) {
+                            <li>{{ item }}</li>
+                            }
+                        </ul>
+                    </mat-card-content>
+                </mat-card>
+                }
+            </div>
+        </section>
+
+        <!-- Interactive Examples -->
+        <section class="examples-section">
+            <h2 class="section-title">
+                <mat-icon>play_circle</mat-icon>
+                Interactive Examples
+            </h2>
+
+            <!-- Example 1: Basic Signal -->
+            <mat-card class="example-card">
+                <mat-card-header>
+                    <mat-card-title>Example 1: Basic Signal - Counter</mat-card-title>
+                    <mat-card-subtitle>Learn signal(), .set(), and .update()</mat-card-subtitle>
+                </mat-card-header>
+                <mat-card-content>
+                    <div class="demo-area">
+                        <div class="counter-display">
+                            <h3>{{ count() }}</h3>
+                        </div>
+                        <div class="button-group">
+                            <button mat-raised-button color="primary" (click)="incrementCount()">
+                                <mat-icon>add</mat-icon> Increment
+                            </button>
+                            <button mat-raised-button color="accent" (click)="decrementCount()">
+                                <mat-icon>remove</mat-icon> Decrement
+                            </button>
+                            <button mat-stroked-button (click)="resetCount()">
+                                <mat-icon>refresh</mat-icon> Reset
+                            </button>
+                        </div>
+                    </div>
+                    <pre class="code-block"><code>{{ codeExamples.basicSignal }}</code></pre>
+                </mat-card-content>
+            </mat-card>
+
+            <!-- Example 2: Computed Signal -->
+            <mat-card class="example-card">
+                <mat-card-header>
+                    <mat-card-title>Example 2: Computed Signal - Full Name</mat-card-title>
+                    <mat-card-subtitle>Automatically derived values with computed()</mat-card-subtitle>
+                </mat-card-header>
+                <mat-card-content>
+                    <div class="demo-area">
+                        <div class="form-fields">
+                            <mat-form-field appearance="outline">
+                                <mat-label>First Name</mat-label>
+                                <input matInput [value]="firstName()"
+                                    (input)="updateFirstName($any($event.target).value)">
+                            </mat-form-field>
+
+                            <mat-form-field appearance="outline">
+                                <mat-label>Last Name</mat-label>
+                                <input matInput [value]="lastName()"
+                                    (input)="updateLastName($any($event.target).value)">
+                            </mat-form-field>
+                        </div>
+
+                        <div class="result-display">
+                            <h3>Full Name: {{ fullName() }}</h3>
+                            <p class="hint">The full name automatically updates when you change either field!</p>
+                        </div>
+                    </div>
+                    <pre class="code-block"><code>{{ codeExamples.computed }}</code></pre>
+                </mat-card-content>
+            </mat-card>
+
+            <!-- Example 3: Shopping Cart -->
+            <mat-card class="example-card">
+                <mat-card-header>
+                    <mat-card-title>Example 3: Shopping Cart - Complex State</mat-card-title>
+                    <mat-card-subtitle>Managing arrays and computed totals</mat-card-subtitle>
+                </mat-card-header>
+                <mat-card-content>
+                    <div class="demo-area">
+                        <div class="cart-summary">
+                            <mat-chip-set>
+                                <mat-chip>
+                                    <mat-icon>shopping_cart</mat-icon>
+                                    {{ cartItemCount() }} items
+                                </mat-chip>
+                                <mat-chip highlighted>
+                                    <mat-icon>attach_money</mat-icon>
+                                    Total: ${{ cartTotal().toFixed(2) }}
+                                </mat-chip>
+                            </mat-chip-set>
+                        </div>
+
+                        <div class="cart-items">
+                            @for (item of cartItems(); track item.id) {
+                            <div class="cart-item">
+                                <div class="item-info">
+                                    <strong>{{ item.name }}</strong>
+                                    <span class="price">${{ item.price.toFixed(2) }}</span>
+                                </div>
+                                <div class="item-controls">
+                                    <button mat-icon-button (click)="decrementItemQuantity(item.id)">
+                                        <mat-icon>remove</mat-icon>
+                                    </button>
+                                    <span class="quantity">{{ item.quantity }}</span>
+                                    <button mat-icon-button (click)="incrementItemQuantity(item.id)">
+                                        <mat-icon>add</mat-icon>
+                                    </button>
+                                    <button mat-icon-button color="warn" (click)="removeItem(item.id)">
+                                        <mat-icon>delete</mat-icon>
+                                    </button>
+                                </div>
+                            </div>
+                            }
+                        </div>
+                    </div>
+                </mat-card-content>
+            </mat-card>
+
+            <!-- Example 4: Effect -->
+            <mat-card class="example-card">
+                <mat-card-header>
+                    <mat-card-title>Example 4: Effects - Theme Switcher</mat-card-title>
+                    <mat-card-subtitle>Side effects with effect()</mat-card-subtitle>
+                </mat-card-header>
+                <mat-card-content>
+                    <div class="demo-area">
+                        <div class="theme-display" [class.dark-theme]="theme() === 'dark'">
+                            <mat-icon>{{ theme() === 'light' ? 'light_mode' : 'dark_mode' }}</mat-icon>
+                            <h3>Current Theme: {{ theme() }}</h3>
+                            <p>Check the console - effect() logs every theme change!</p>
+                            <button mat-raised-button color="primary" (click)="toggleTheme()">
+                                Toggle Theme
+                            </button>
+                        </div>
+                    </div>
+                    <pre class="code-block"><code>{{ codeExamples.effect }}</code></pre>
+                </mat-card-content>
+            </mat-card>
+        </section>
+
+        <!-- Signals vs Observables -->
+        <section class="comparison-section">
+            <h2 class="section-title">
+                <mat-icon>compare</mat-icon>
+                Signals vs RxJS Observables
+            </h2>
+
+            <mat-card>
+                <mat-card-content>
+                    <div class="comparison-grid">
+                        <div class="comparison-item">
+                            <h3>✅ Use Signals When:</h3>
+                            <ul>
+                                <li>Managing component state</li>
+                                <li>Simple reactive values</li>
+                                <li>Derived/computed values</li>
+                                <li>You want better performance</li>
+                                <li>You prefer simpler syntax</li>
+                            </ul>
+                        </div>
+
+                        <div class="comparison-item">
+                            <h3>🔄 Use Observables When:</h3>
+                            <ul>
+                                <li>HTTP requests</li>
+                                <li>Complex async operations</li>
+                                <li>Event streams</li>
+                                <li>Need RxJS operators</li>
+                                <li>Working with time-based data</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <pre class="code-block"><code>{{ codeExamples.vsObservables }}</code></pre>
+                </mat-card-content>
+            </mat-card>
+        </section>
+
+        <!-- Best Practices -->
+        <section class="best-practices">
+            <h2 class="section-title">
+                <mat-icon>verified</mat-icon>
+                Best Practices
+            </h2>
+
+            <div class="practices-grid">
+                <mat-card class="practice-card">
+                    <mat-icon class="practice-icon">check_circle</mat-icon>
+                    <h3>DO: Use computed() for derived state</h3>
+                    <p>Let Angular automatically track dependencies and update values.</p>
+                </mat-card>
+
+                <mat-card class="practice-card">
+                    <mat-icon class="practice-icon">check_circle</mat-icon>
+                    <h3>DO: Keep signals simple</h3>
+                    <p>One signal per piece of state. Don't nest complex objects unnecessarily.</p>
+                </mat-card>
+
+                <mat-card class="practice-card">
+                    <mat-icon class="practice-icon">check_circle</mat-icon>
+                    <h3>DO: Use .update() for transformations</h3>
+                    <p>Prefer .update(v => v + 1) over .set(signal() + 1) for clarity.</p>
+                </mat-card>
+
+                <mat-card class="practice-card warn">
+                    <mat-icon class="practice-icon">cancel</mat-icon>
+                    <h3>DON'T: Mutate signal values</h3>
+                    <p>Always create new objects/arrays. Use .update() with spread operators.</p>
+                </mat-card>
+
+                <mat-card class="practice-card warn">
+                    <mat-icon class="practice-icon">cancel</mat-icon>
+                    <h3>DON'T: Overuse effects</h3>
+                    <p>Effects are for side effects only. Use computed() for derived values.</p>
+                </mat-card>
+
+                <mat-card class="practice-card warn">
+                    <mat-icon class="practice-icon">cancel</mat-icon>
+                    <h3>DON'T: Call signals in effects without reading</h3>
+                    <p>Angular only tracks signals you actually read in the effect function.</p>
+                </mat-card>
+            </div>
+        </section>
+
+        <!-- Next Steps -->
+        <section class="next-steps">
+            <mat-card class="cta-card">
+                <mat-card-content>
+                    <h3>
+                        <mat-icon>rocket_launch</mat-icon>
+                        Ready to Continue?
+                    </h3>
+                    <p>
+                        Now that you understand signals, explore more Angular features!
+                    </p>
+                    <div class="cta-buttons">
+                        <button mat-raised-button color="primary" [routerLink]="['/components-data-binding']">
+                            Components & Data Binding
+                            <mat-icon>arrow_forward</mat-icon>
+                        </button>
+                        <button mat-stroked-button [routerLink]="['/']">
+                            <mat-icon>home</mat-icon>
+                            Back to Home
+                        </button>
+                    </div>
+                </mat-card-content>
+            </mat-card>
+        </section>
+
+    </div>
+</div>

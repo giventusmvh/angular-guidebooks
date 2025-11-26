@@ -1,0 +1,262 @@
+<!-- Angular Basics Learning Page -->
+<div class="learning-page">
+    <!-- Header -->
+    <header class="page-header">
+        <button mat-icon-button [routerLink]="['/']" class="back-button">
+            <mat-icon>arrow_back</mat-icon>
+        </button>
+        <div class="header-content">
+            <h1>Angular Basics</h1>
+            <p class="subtitle">Master the fundamentals of Angular development</p>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <div class="content-container">
+
+        <!-- Introduction Section -->
+        <section class="intro-section">
+            <mat-card>
+                <mat-card-header>
+                    <mat-icon mat-card-avatar>school</mat-icon>
+                    <mat-card-title>Welcome to Angular!</mat-card-title>
+                    <mat-card-subtitle>Let's start your journey to becoming an Angular expert</mat-card-subtitle>
+                </mat-card-header>
+                <mat-card-content>
+                    <p>
+                        Angular is a powerful, TypeScript-based web application framework that helps you build
+                        fast, reliable, and scalable applications. In this section, you'll learn the core concepts
+                        that form the foundation of every Angular application.
+                    </p>
+                </mat-card-content>
+            </mat-card>
+        </section>
+
+        <!-- Key Concepts Grid -->
+        <section class="concepts-section">
+            <h2 class="section-title">
+                <mat-icon>lightbulb</mat-icon>
+                Key Concepts
+            </h2>
+
+            <div class="concepts-grid">
+                @for (concept of keyConcepts; track concept.title) {
+                <mat-card class="concept-card">
+                    <mat-card-header>
+                        <mat-icon class="concept-icon">{{ concept.icon }}</mat-icon>
+                        <mat-card-title>{{ concept.title }}</mat-card-title>
+                    </mat-card-header>
+                    <mat-card-content>
+                        <p class="concept-description">{{ concept.description }}</p>
+                        <ul class="concept-points">
+                            @for (point of concept.points; track point) {
+                            <li>{{ point }}</li>
+                            }
+                        </ul>
+                    </mat-card-content>
+                </mat-card>
+                }
+            </div>
+        </section>
+
+        <!-- Interactive Examples -->
+        <section class="interactive-section">
+            <h2 class="section-title">
+                <mat-icon>play_circle</mat-icon>
+                Interactive Examples
+            </h2>
+
+            <!-- Counter Example -->
+            <mat-card class="example-card">
+                <mat-card-header>
+                    <mat-card-title>Example 1: Counter with Signals</mat-card-title>
+                    <mat-card-subtitle>Learn how signals provide reactive state management</mat-card-subtitle>
+                </mat-card-header>
+                <mat-card-content>
+                    <div class="example-demo">
+                        <div class="counter-display">
+                            <h3>Count: {{ counter() }}</h3>
+                        </div>
+                        <div class="button-group">
+                            <button mat-raised-button color="primary" (click)="incrementCounter()">
+                                <mat-icon>add</mat-icon>
+                                Increment
+                            </button>
+                            <button mat-raised-button color="accent" (click)="decrementCounter()">
+                                <mat-icon>remove</mat-icon>
+                                Decrement
+                            </button>
+                            <button mat-stroked-button (click)="resetCounter()">
+                                <mat-icon>refresh</mat-icon>
+                                Reset
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="code-display">
+                        <h4>Code:</h4>
+                        <pre><code>{{ codeExamples.signals }}</code></pre>
+                    </div>
+                </mat-card-content>
+            </mat-card>
+
+            <!-- Toggle Example -->
+            <mat-card class="example-card">
+                <mat-card-header>
+                    <mat-card-title>Example 2: Show/Hide with &#64;if</mat-card-title>
+                    <mat-card-subtitle>Control flow with native &#64;if directive</mat-card-subtitle>
+                </mat-card-header>
+                <mat-card-content>
+                    <div class="example-demo">
+                        <button mat-raised-button color="primary" (click)="toggleVisibility()">
+                            <mat-icon>{{ isVisible() ? 'visibility_off' : 'visibility' }}</mat-icon>
+                            {{ isVisible() ? 'Hide' : 'Show' }} Message
+                        </button>
+
+                        @if (isVisible()) {
+                        <div class="message-box">
+                            <mat-icon>check_circle</mat-icon>
+                            <p>{{ message() }}</p>
+                        </div>
+                        }
+                    </div>
+
+                    <div class="explanation">
+                        <p>
+                            <strong>What's happening?</strong> The <code>&#64;if</code> directive conditionally renders
+                            content based on a signal value. When you click the button, the signal updates and
+                            Angular automatically shows or hides the message.
+                        </p>
+                    </div>
+                </mat-card-content>
+            </mat-card>
+        </section>
+
+        <!-- Code Examples -->
+        <section class="code-section">
+            <h2 class="section-title">
+                <mat-icon>code</mat-icon>
+                Code Examples
+            </h2>
+
+            <mat-accordion>
+                <!-- Component Example -->
+                <mat-expansion-panel>
+                    <mat-expansion-panel-header>
+                        <mat-panel-title>
+                            <mat-icon>widgets</mat-icon>
+                            Basic Component Structure
+                        </mat-panel-title>
+                        <mat-panel-description>
+                            See how a standalone component is structured
+                        </mat-panel-description>
+                    </mat-expansion-panel-header>
+                    <pre><code>{{ codeExamples.component }}</code></pre>
+                    <div class="code-explanation">
+                        <h4>Key Points:</h4>
+                        <ul>
+                            <li><code>&#64;Component</code> decorator defines the component</li>
+                            <li><code>standalone: true</code> makes it self-contained</li>
+                            <li><code>selector</code> is the HTML tag name</li>
+                            <li><code>template</code> contains the HTML</li>
+                            <li>Class properties are accessible in the template</li>
+                        </ul>
+                    </div>
+                </mat-expansion-panel>
+
+                <!-- TypeScript Example -->
+                <mat-expansion-panel>
+                    <mat-expansion-panel-header>
+                        <mat-panel-title>
+                            <mat-icon>code</mat-icon>
+                            TypeScript Basics
+                        </mat-panel-title>
+                        <mat-panel-description>
+                            Essential TypeScript features for Angular
+                        </mat-panel-description>
+                    </mat-expansion-panel-header>
+                    <pre><code>{{ codeExamples.typescript }}</code></pre>
+                    <div class="code-explanation">
+                        <h4>TypeScript Features:</h4>
+                        <ul>
+                            <li><strong>Interfaces:</strong> Define object shapes</li>
+                            <li><strong>Type annotations:</strong> Specify variable types</li>
+                            <li><strong>Optional properties:</strong> Use <code>?</code> for optional fields</li>
+                            <li><strong>Type inference:</strong> TypeScript infers types automatically</li>
+                            <li><strong>Arrow functions:</strong> Concise function syntax</li>
+                        </ul>
+                    </div>
+                </mat-expansion-panel>
+            </mat-accordion>
+        </section>
+
+        <!-- Exercises Section -->
+        <section class="exercises-section">
+            <h2 class="section-title">
+                <mat-icon>assignment</mat-icon>
+                Practice Exercises
+            </h2>
+
+            @for (exercise of exercises; track exercise.title) {
+            <mat-card class="exercise-card">
+                <mat-card-header>
+                    <mat-card-title>{{ exercise.title }}</mat-card-title>
+                    <mat-card-subtitle>
+                        <span class="difficulty-badge" [class.beginner]="exercise.difficulty === 'Beginner'">
+                            {{ exercise.difficulty }}
+                        </span>
+                    </mat-card-subtitle>
+                </mat-card-header>
+                <mat-card-content>
+                    <p class="exercise-description">{{ exercise.description }}</p>
+
+                    <mat-expansion-panel class="hints-panel">
+                        <mat-expansion-panel-header>
+                            <mat-panel-title>
+                                <mat-icon>help</mat-icon>
+                                Hints
+                            </mat-panel-title>
+                        </mat-expansion-panel-header>
+                        <ul>
+                            @for (hint of exercise.hints; track hint) {
+                            <li>{{ hint }}</li>
+                            }
+                        </ul>
+                    </mat-expansion-panel>
+
+                    <mat-expansion-panel class="solution-panel">
+                        <mat-expansion-panel-header>
+                            <mat-panel-title>
+                                <mat-icon>check_circle</mat-icon>
+                                Solution
+                            </mat-panel-title>
+                        </mat-expansion-panel-header>
+                        <pre><code>{{ exercise.solution }}</code></pre>
+                    </mat-expansion-panel>
+                </mat-card-content>
+            </mat-card>
+            }
+        </section>
+
+        <!-- Next Steps -->
+        <section class="next-steps">
+            <mat-card class="cta-card">
+                <mat-card-content>
+                    <h3>
+                        <mat-icon>rocket_launch</mat-icon>
+                        Ready for More?
+                    </h3>
+                    <p>
+                        Now that you understand Angular basics, let's dive deeper into components
+                        and data binding!
+                    </p>
+                    <button mat-raised-button color="primary" [routerLink]="['/components-data-binding']">
+                        Next: Components & Data Binding
+                        <mat-icon>arrow_forward</mat-icon>
+                    </button>
+                </mat-card-content>
+            </mat-card>
+        </section>
+
+    </div>
+</div>

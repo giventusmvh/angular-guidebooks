@@ -1,0 +1,13 @@
+/**
+ * App Component Styles
+ * 
+ * LEARNING: Global Component Styles
+ * - These styles apply to the app-root component
+ * - Use :host to style the component itself
+ * - Keep minimal - most styling in feature components
+ */
+
+:host {
+    display: block;
+    min-height: 100vh;
+}

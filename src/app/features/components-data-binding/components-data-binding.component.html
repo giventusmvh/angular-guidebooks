@@ -1,0 +1,114 @@
+<!-- Components & Data Binding Page -->
+<div class="learning-page">
+    <header class="page-header">
+        <button mat-icon-button [routerLink]="['/']">
+            <mat-icon>arrow_back</mat-icon>
+        </button>
+        <div class="header-content">
+            <h1>Components & Data Binding</h1>
+            <p class="subtitle">Master component communication and data flow</p>
+        </div>
+    </header>
+
+    <div class="content-container">
+        <section class="intro-section">
+            <mat-card>
+                <mat-card-content>
+                    <h2>🔗 Data Binding in Angular</h2>
+                    <p>
+                        Data binding is how you connect your component's data to the template.
+                        Angular provides four types of data binding to handle different scenarios.
+                    </p>
+                </mat-card-content>
+            </mat-card>
+        </section>
+
+        <!-- Interpolation Example -->
+        <section class="examples-section">
+            <h2 class="section-title">1. Interpolation {{ "{{ }}" }}</h2>
+            <mat-card class="example-card">
+                <mat-card-content>
+                    <div class="demo-area">
+                        <h3>{{ title() }}</h3>
+                        <p>{{ message() }}</p>
+                    </div>
+                    <pre class="code-block"><code>{{ codeExamples.interpolation }}</code></pre>
+                </mat-card-content>
+            </mat-card>
+        </section>
+
+        <!-- Property Binding -->
+        <section class="examples-section">
+            <h2 class="section-title">2. Property Binding [property]</h2>
+            <mat-card class="example-card">
+                <mat-card-content>
+                    <div class="demo-area">
+                        <button mat-raised-button [color]="buttonColor()" [disabled]="isDisabled()">
+                            {{ isDisabled() ? 'Disabled' : 'Enabled' }} Button
+                        </button>
+                        <button mat-stroked-button (click)="toggleDisabled()">
+                            Toggle Disabled
+                        </button>
+                    </div>
+                    <pre class="code-block"><code>{{ codeExamples.propertyBinding }}</code></pre>
+                </mat-card-content>
+            </mat-card>
+        </section>
+
+        <!-- Event Binding -->
+        <section class="examples-section">
+            <h2 class="section-title">3. Event Binding (event)</h2>
+            <mat-card class="example-card">
+                <mat-card-content>
+                    <div class="demo-area">
+                        <button mat-raised-button color="primary" (click)="handleClick()">
+                            Click Me ({{ clickCount() }} clicks)
+                        </button>
+                        <div class="event-display">Last Event: {{ lastEvent() }}</div>
+                    </div>
+                    <pre class="code-block"><code>{{ codeExamples.eventBinding }}</code></pre>
+                </mat-card-content>
+            </mat-card>
+        </section>
+
+        <!-- Two-way Binding -->
+        <section class="examples-section">
+            <h2 class="section-title">4. Two-way Binding [(ngModel)]</h2>
+            <mat-card class="example-card">
+                <mat-card-content>
+                    <div class="demo-area">
+                        <mat-form-field appearance="outline">
+                            <mat-label>Username</mat-label>
+                            <input matInput [value]="username()" (input)="username.set($any($event.target).value)">
+                        </mat-form-field>
+                        <p class="result">Hello, {{ username() || 'Guest' }}!</p>
+                    </div>
+                    <pre class="code-block"><code>{{ codeExamples.twoWayBinding }}</code></pre>
+                </mat-card-content>
+            </mat-card>
+        </section>
+
+        <!-- Component Communication -->
+        <section class="examples-section">
+            <h2 class="section-title">5. Component Communication</h2>
+            <mat-card class="example-card">
+                <mat-card-content>
+                    <pre class="code-block"><code>{{ codeExamples.inputOutput }}</code></pre>
+                </mat-card-content>
+            </mat-card>
+        </section>
+
+        <!-- Next Steps -->
+        <section class="next-steps">
+            <mat-card class="cta-card">
+                <mat-card-content>
+                    <h3><mat-icon>rocket_launch</mat-icon> Continue Learning</h3>
+                    <p>Explore more Angular concepts!</p>
+                    <button mat-raised-button color="primary" [routerLink]="['/directives']">
+                        Next: Directives <mat-icon>arrow_forward</mat-icon>
+                    </button>
+                </mat-card-content>
+            </mat-card>
+        </section>
+    </div>
+</div>
